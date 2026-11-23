@@ -37,6 +37,10 @@ chat_history.json
 volumes/
 **/volumes/
 
+# ===== DeepAgents 运行时产物（研究过程文件与测试用机密文件，不上传）=====
+ai/deepagents/deep-research-assistant/workspace/
+ai/deepagents/demo/src/deepagents/workspace/
+
 # ===== 嵌套的独立 git 仓库（各自有自己的 GitHub/Gitee 管理，不纳入本仓库）=====
 ai/sdd/actions/md-wx-chrome-extensions/chorme-extension-en-translation/
 backend/nestjs/hello/

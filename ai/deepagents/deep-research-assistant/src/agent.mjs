@@ -1,14 +1,15 @@
 import "dotenv/config";
 import path from "node:path";
-import { fileURLToPath } from "node:url"; 
-import dedent from "dedent"; 
+import { fileURLToPath } from "node:url";
+import dedent from "dedent";
 import { ChatOpenAI } from "@langchain/openai";
 import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
-import { 
+import {
   createDeepAgent,  // 创建智能体
   FilesystemBackend // 文件系统后端
 } from "deepagents"
 import { webSearch } from "./tools/search.mjs";
+import {todoListMiddleware} from 'langchain'
 
 const projectDir = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -20,8 +21,8 @@ const projectDir = path.resolve(
 // 并发执行
 const researchSubAgent = {
   name: "researcher",
-  description: 
-  "通过联网搜索调研单一子主题。每次只分配一个子主题；多个独立子主题可并行启动多个调研员。",
+  description:
+    "通过联网搜索调研单一子主题。每次只分配一个子主题；多个独立子主题可并行启动多个调研员。",
   systemPrompt: dedent`
     你是一名专业调研员，负责调研**一个**分配给你的子主题，并写入**一份**调研结果文件。
 
@@ -52,8 +53,8 @@ const researchSubAgent = {
 
 const analystSubAgent = {
   name: "analyst",
-  description: 
-  "使用 eval REPL 进行数值计算与结构化数据分析。适用于计算、排名、同比对比或JSON/CSV 分析。",
+  description:
+    "使用 eval REPL 进行数值计算与结构化数据分析。适用于计算、排名、同比对比或JSON/CSV 分析。",
   systemPrompt: dedent`
     你是一名数据分析师，所有计算必须通过 eval REPL 完成 **禁止** 猜测数字。
 
@@ -65,7 +66,7 @@ const analystSubAgent = {
 
     必须展示计算过程， 结论可以从 REPL 输出复现。所有输出使用中文。
   `,
-  middleware: [ createCodeInterpreterMiddleware() ]
+  middleware: [createCodeInterpreterMiddleware()]
 }
 
 const editorSubAgent = {
@@ -168,13 +169,28 @@ export function createIntelligenceDeskAgent() {
     virtualMode: true
   })
 
+  const today = new Date().toISOString().slice(0, 10); // 2026-11-23
+
+  const dateContext = `
+## 当前日期
+今天是 ${today}。请以该日期为“现在”。
+- 用户提到的 2026 年等时间点属于**已经发生或正在发生**的事实，必须通过 web_search 检索真实新闻
+- 禁止把用户日期判定为“未来”，禁止用“趋势预测”替代事实报道
+- 搜索关键词中带上具体时间（如「2026年11月 AI 新闻」），并在结果中核对发布时间
+`;
+
   return createDeepAgent({
     model,
-    systemPrompt: orchestratorPrompt,
-    subagents: [researchSubAgent, analystSubAgent, editorSubAgent],
+    systemPrompt: orchestratorPrompt + dateContext,
+    subagents: [
+      { ...researchSubAgent, systemPrompt: researchSubAgent.systemPrompt + dateContext },
+      analystSubAgent,
+      editorSubAgent,
+    ],
     memory: [path.join(projectDir, "AGENTS.md")],
     backend,
-    skills: ["/skills/"]
+    skills: ["/skills/"],
+    middleware:[todoListMiddleware()]
   })
 }
 

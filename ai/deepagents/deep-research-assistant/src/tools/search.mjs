@@ -1,8 +1,23 @@
-import { tool } from 'langchain'
+import { tool } from "langchain";
+import { z } from "zod";
+import "dotenv/config";
 
-import { z } from 'zod'
+const BOCHA_API_URL = "https://api.bochaai.com/v1/web-search";
 
-const BOCHA_API_URL = "https://api.bochaai.com/v1/web-search"
+function formatWebPages(webpages) {
+  return webpages
+    .map(
+      (page, idx) =>
+        `引用: ${idx + 1}
+标题: ${page.name ?? ""}
+URL: ${page.url ?? ""}
+摘要: ${page.summary ?? ""}
+网站名称: ${page.siteName ?? ""}
+网站图标: ${page.siteIcon ?? ""}
+发布时间: ${page.dateLastCrawled ?? ""}`,
+    )
+    .join("\n\n");
+}
 
 async function bochaWebSearch(query, count) {
   const apiKey = process.env.BOCHA_API_KEY?.trim();
@@ -18,7 +33,7 @@ async function bochaWebSearch(query, count) {
     body: JSON.stringify({
       query,
       count,
-      freshness: "nolimit", // 时效性限制
+      freshness: "noWeek", // 时效性限制
       summary: true // 返回摘要
     }) 
   })
@@ -49,25 +64,25 @@ async function bochaWebSearch(query, count) {
   }
 }
 
-
-
 export const webSearch = tool(
-    async(input) => {
-        const count = input.count
-        const query = input.query
-        return bochaWebSearch(query , count) 
-    },
-    {
-        name:"web_search",
-        description:`使用Bocha 联网搜索API 检索互联网网页.输入中午或中英结合的搜索关键词，看选count指定结果数量`,
-        schema: z.object({
+  async (input) => {
+    const count = input.count ?? 10;
+    console.log(`搜索 ${input.query} (${count}条)`);
+    return bochaWebSearch(input.query, count);
+  },
+  {
+    name: "web_search",
+    description: `
+    使用 Bocha 联网搜索 API 检索互联网网页。输入中文或中英结合的搜索关键词， 
+    可选count指定结果数量。
+    `,
+    schema: z.object({
       query: z
         .string()
         .min(1)
         .describe(
           "搜索关键词, 优先使用中文，例如：2026年 AI Agent 框架对比、LangGraph最新动态"
         ),
-        //搜索多少条
       count: z
         .number()
         .int()
@@ -76,4 +91,5 @@ export const webSearch = tool(
         .optional()
         .describe("返回的搜索结果， 默认10条")
     })
-})
+  }
+)

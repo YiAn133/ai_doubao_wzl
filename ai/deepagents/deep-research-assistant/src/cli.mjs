@@ -7,6 +7,7 @@ import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 import { HumanMessage } from "@langchain/core/messages";
 
+
 import { createIntelligenceDeskAgent, projectDir } from "./agent.mjs";
 
 const recursionLimit = 300;
@@ -54,7 +55,21 @@ async function run(query) {
     { messages: [ new HumanMessage(query)]},
     { streamMode: "updates", subgraphs: true, recursionLimit }
   )) {
-
+    // 诊断：观察工具调用是否被正确解析
+    for (const update of Object.values(chunk ?? {})) {
+      for (const message of update?.messages ?? []) {
+        if (!message || typeof message !== "object") continue;
+        const toolCalls = message.tool_calls ?? [];
+        const invalidCalls = message.invalid_tool_calls ?? [];
+        console.log(
+          `[${namespace?.join("/") || "root"}] ${message.constructor?.name ?? "Message"}`,
+          `tool_calls=${toolCalls.length}`,
+          `invalid_tool_calls=${invalidCalls.length}`,
+          toolCalls.length ? JSON.stringify(toolCalls.map((t) => t.name)) : "",
+          invalidCalls.length ? JSON.stringify(invalidCalls) : ""
+        );
+      }
+    }
   }
 }
 
