@@ -1,0 +1,25 @@
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    container_name: neo4j-container
+
+    ports:
+    # # Web 管理界面
+      - "7474:7474"
+      - "7687:7687"
+
+    environment:
+      NEO4J_AUTH: "neo4j/12345678"
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_dbms_security_procedures_unrestricted: "apoc.*"
+      NEO4J_apoc_export_file_enabled: "true"
+      NEO4J_apoc_import_file_enabled: "true"
+
+    volumes:
+      - "${DOCKER_VOLUME_DIRECTORY:-.}/volumes/neo4j/data:/data"
+      - "${DOCKER_VOLUME_DIRECTORY:-.}/volumes/neo4j/logs:/logs"
+      - "${DOCKER_VOLUME_DIRECTORY:-.}/volumes/neo4j/conf:/conf"
+      - "${DOCKER_VOLUME_DIRECTORY:-.}/volumes/neo4j/plugins:/plugins"
+      - "${DOCKER_VOLUME_DIRECTORY:-.}/volumes/neo4j/import:/var/lib/neo4j/import"
+
+    restart: unless-stopped
