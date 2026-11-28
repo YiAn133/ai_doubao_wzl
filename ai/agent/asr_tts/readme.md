@@ -17,7 +17,7 @@ Content-Type: text/event‑stream
 - 静态服务器 @nestjs/serve-static
 - 录音功能
   asr.html  用户交互
-  navigator.mediaDevices.getUserMedia
+  navigator.mediaDevices.getUserMedia 获得用户的媒体设备
   MediaRecorder 录音API  stream -> chunk
 - 二进制音频 提交到 nest 服务端
 - 服务端再调用腾讯云ASR  返回文本
