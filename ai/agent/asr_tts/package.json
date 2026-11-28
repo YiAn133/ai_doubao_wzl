@@ -12,6 +12,7 @@
   "type": "commonjs",
   "dependencies": {
     "dotenv": "^18.0.10",
+    "tencentcloud-sdk-nodejs": "^4.1.352",
     "tencentcloud-sdk-nodejs-tts": "^4.1.351",
     "ws": "^8.23.0"
   }

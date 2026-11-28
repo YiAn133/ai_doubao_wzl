@@ -44,3 +44,4 @@ ai/deepagents/demo/src/deepagents/workspace/
 # ===== 嵌套的独立 git 仓库（各自有自己的 GitHub/Gitee 管理，不纳入本仓库）=====
 ai/sdd/actions/md-wx-chrome-extensions/chorme-extension-en-translation/
 backend/nestjs/hello/
+ai/agent/asr_tts/asr-and-tts-nest-service/
