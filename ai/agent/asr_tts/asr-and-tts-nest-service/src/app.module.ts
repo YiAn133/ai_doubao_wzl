@@ -4,6 +4,7 @@ import { AppService } from './app.service.js';
 import { ConfigModule } from '@nestjs/config';
 import {ServeStaticModule} from '@nestjs/serve-static'
 import { join } from 'path';
+import { AiModule } from './ai/ai.module.js';
 
 @Module({
   imports: [
@@ -17,7 +18,8 @@ import { join } from 'path';
     ServeStaticModule.forRoot({
       rootPath:join(process.cwd(),'public'),
       
-    })
+    }),
+    AiModule
   ],
   controllers: [AppController],
   providers: [AppService],
