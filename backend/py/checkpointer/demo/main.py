@@ -119,4 +119,4 @@ def get_state(thread_id: str = "demo-thread-001"):
     "values": snapshot.values,
     "config": snapshot.config,
     "next_nodes": list(snapshot.next),
-  }
+  }  
