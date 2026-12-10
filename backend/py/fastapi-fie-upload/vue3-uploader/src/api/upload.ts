@@ -1,8 +1,8 @@
 import axios from "axios";
 // axios 全局配置实例
 const client = axios.create({
-  // baseURL: "/api",
-  baseURL: "http://localhost:8000/api",
+  // 走 vite 代理，避免跨域
+  baseURL: "/api",
   timeout: 10000,
 });
 // api 接口方法 
