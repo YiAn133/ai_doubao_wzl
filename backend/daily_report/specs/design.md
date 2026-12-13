@@ -69,6 +69,8 @@ GitHub API ─┐
 - 按顺序调用： 采集->聚合->生成->推送
 - 处理全局异常，记录执行状态
 - 支持 `--check` 模式（健康检测） 和 `--dry-run` 模式 (不推送)
+
+
 ## 3. 数据模型
 
 ### 3.1 采集层输出
@@ -84,7 +86,7 @@ CommitRecord:
   files_changed: int # 变更文件数
 
 # 任务变更记录
-MessageRecord:
+TaskRecord:
   assignee: str      #  飞书用户名
   title: str         # 任务标题
   status_from: str   # 原状态
@@ -132,6 +134,9 @@ members:
     github: "lisi-dev"
     lark: "lisi@company.com"
 ```
+
+
+???不需要飞书群表吗？
 ## 4. 接口约束
 
 ### 4.1 采集层接口
