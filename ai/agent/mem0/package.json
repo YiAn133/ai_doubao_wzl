@@ -1,0 +1,6 @@
+{
+	"dependencies": {
+		"dotenv": "^18.0.10",
+		"mem0ai": "^3.3.1"
+	}
+}
