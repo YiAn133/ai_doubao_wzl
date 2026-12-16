@@ -26,32 +26,37 @@ async function main() {
   // });
   // log('搜索记忆', searchResult);
 
-//   const allMemories = await client.getAll({
-//     filters: { user_id: USER_ID },
-//     pageSize: 10
-//   });
-//   log('所有记忆', allMemories);
+  const allMemories = await client.getAll({
+    filters: { user_id: USER_ID },
+    pageSize: 10
+  });
+  log('所有记忆', allMemories);
 
-  // const firstMemory = allMemories.results?.[0]??formatSearchResult.results?.[0];
-  // if (firstMemory?.id) {
-  //   const memory = await client.get(firstMemory.id);
-  //   log('第一个记忆', memory);
+// const allMemories = await client.getAll({
+//   filters:{user_id:USER_ID},
+//   pageSize:10
+// })
+// log("所有记忆",allMemories)
 
-  //   // const updated = await client.update(firstMemory.id, {
-  //   //   text: `${memory.memory ?? firstMemory.memory} (已通过示例脚本跟新)`
-  //   // });
-  //   // log('更新记忆', updated);
+//   const firstMemory = allMemories.results?.[0]??formatSearchResult.results?.[0];
+//   if (firstMemory?.id) {
+//     const memory = await client.get(firstMemory.id);
+//     log('第一个记忆', memory);
+
+//     const updated = await client.update(firstMemory.id, {
+//       text: `${memory.memory ?? firstMemory.memory} (已通过示例脚本跟新)`
+//     });
+//     log('更新记忆', updated);
   //   // 获取记忆变更历史
   //   const history = await client.history(firstMemory.id);
   //   log('记忆变更历史', history);
   // }
 
-//   if (process.argv.includes('--cleanup')) {
-//     const deleted = await client.deleteAll({ userId: USER_ID});
-//     log('清理测试数据', deleted);
-//   } else {
-//     console.log(`\n 提示：node src/mem0-test.mjs --cleanup  运行 移除所有记忆`)
-//   }
+  // if (process.argv.includes('--cleanup')) {
+  //   const deleted = await client.deleteAll({ userId: USER_ID});
+  //   log('清理测试数据', deleted);
+  // } else {
+  //   console.log(`\n 提示：node src/mem0-test.mjs --cleanup  运行 移除所有记忆`)
+  // }
 }
-
 main()
