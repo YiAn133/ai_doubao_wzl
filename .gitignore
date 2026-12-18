@@ -38,6 +38,8 @@ volumes/
 **/volumes/
 minio-data/
 **/minio-data/
+rabbitmq_data/
+**/rabbitmq_data/
 
 # ===== DeepAgents 运行时产物（研究过程文件与测试用机密文件，不上传）=====
 ai/deepagents/deep-research-assistant/workspace/
