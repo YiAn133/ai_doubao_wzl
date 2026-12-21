@@ -40,7 +40,6 @@ export class OssService {
       accessKeySecret,
       bucket: this.bucket,
     })
-    console.log(this.postClient, '----------------------------');
   }
 
   private trimEnv(key:string):string {
