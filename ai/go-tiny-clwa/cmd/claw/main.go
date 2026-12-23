@@ -1,0 +1,9 @@
+package main
+
+
+import ("fmt","log")
+func main()  {
+	fmt.Println("Hello,World!")
+
+	log.Println("架构蓝图搭建完毕，等待各核心模块注入")
+}
